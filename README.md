@@ -205,6 +205,11 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.10`
+- **Cập nhật nhân RustChromium 159 (Windows x64 & ARM64)**: nâng cấp lõi trình duyệt (tự cập nhật nền khi không có trình duyệt chạy) đồng bộ chuẩn giới hạn bộ nhớ V8 (`performance.memory.jsHeapSizeLimit`) và bảng ánh xạ bàn phím US 48 phím giống hệt Chrome 159 gốc trên Windows.
+- **Khắc phục triệt để lỗi chặn `Access Denied` trên `rei.com` & các trang thương mại điện tử khắt khe**: chuẩn hóa danh sách 19 giọng đọc Google SpeechSynthesis (khớp từng ký tự không ngắt và bổ sung đầy đủ giọng `zh-HK`) cùng thông số bộ nhớ trình duyệt theo đúng Chrome 159, giúp vượt mượt hệ thống chống bot Akamai / PerimeterX.
+- **Kẹp kích thước cửa sổ khớp màn hình giả & chuẩn hóa thiết bị di động**: cửa sổ trình duyệt (bao gồm chế độ chia cột lưới Grid) luôn nằm gọn trong kích thước màn hình cấu hình của hồ sơ không còn tràn chiều cao màn hình, đồng thời chuẩn hóa giới hạn `deviceMemory` trên hồ sơ Android/iOS theo chuẩn Chromium 159.
+
 ### `v0.1.9`
 - **Nhân bản Hồ sơ giữ nguyên Cookie & phiên đăng nhập**: nhân bản trình duyệt nay sao chép trọn vẹn Cookie, Local Storage, IndexedDB, Login Data, Preferences và giữ đồng nhất thông số OS/User-Agent/GPU giúp giữ nguyên phiên đăng nhập không bị đăng xuất lại (hỗ trợ cả trích xuất live cookie khi hồ sơ nguồn đang mở).
 - **Thanh công cụ Hồ sơ 1 hàng tinh gọn & gom nhóm thao tác**: đưa toàn bộ cụm thao tác khi chọn hồ sơ (`Mở`, `Đóng`, `Chạy`, menu gom nhóm `Tác vụ`, nút `Xóa`) lên cùng một hàng với menu hợp nhất **Hiển thị & Sắp xếp** (Sắp xếp danh sách + Cột hiển thị + Sắp xếp cửa sổ Grid), `Khôi phục` và `Tạo Hồ Sơ`; tự thu gọn sang icon khi cửa sổ hẹp để nút **Xóa** luôn nằm sẵn trong tầm mắt mà không cần cuộn ngang, kèm menu `...` nhanh trên từng dòng hồ sơ.
