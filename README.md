@@ -205,6 +205,11 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.11`
+- **Cập nhật nhân RustChromium 159 (`build=202612280910`, Windows x64 & ARM64) — Khắc phục triệt để lỗi tự từ chối Captcha thủ công trên Facebook & Outlook**: chuẩn hóa kích thước cửa sổ (`window.outerWidth` / `outerHeight` / `screenX` / `screenY`) bên trong các khung Captcha chéo tên miền (Arkose FunCaptcha, hCaptcha, Turnstile) khớp hoàn toàn với Chrome 159 gốc; ứng dụng tự động cập nhật nhân nền khi đóng trình duyệt.
+- **Đồng bộ chính xác tọa độ chuột & cảm ứng trên chế độ chia lưới cửa sổ (Grid)**: đồng bộ tọa độ `PointerEvent` / `MouseEvent` / `Touch` và tự động kẹp vị trí cửa sổ Grid nằm gọn trong màn hình cấu hình của hồ sơ, giúp thao tác giải Captcha thủ công trên nhiều cửa sổ song song không bị hệ thống chống bot đánh dấu lệch tọa độ.
+- **Tối ưu khởi chạy Proxy**: tự động khử trùng lặp tham số `--proxy-server` khi chạy quy trình tự động hóa kết hợp cấu hình proxy của hồ sơ.
+
 ### `v0.1.10`
 - **Cập nhật nhân RustChromium 159 (Windows x64 & ARM64)**: nâng cấp lõi trình duyệt (tự cập nhật nền khi không có trình duyệt chạy) đồng bộ chuẩn giới hạn bộ nhớ V8 (`performance.memory.jsHeapSizeLimit`) và bảng ánh xạ bàn phím US 48 phím giống hệt Chrome 159 gốc trên Windows.
 - **Khắc phục triệt để lỗi chặn `Access Denied` trên `rei.com` & các trang thương mại điện tử khắt khe**: chuẩn hóa danh sách 19 giọng đọc Google SpeechSynthesis (khớp từng ký tự không ngắt và bổ sung đầy đủ giọng `zh-HK`) cùng thông số bộ nhớ trình duyệt theo đúng Chrome 159, giúp vượt mượt hệ thống chống bot Akamai / PerimeterX.
