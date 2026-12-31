@@ -205,6 +205,12 @@ Tài liệu API đầy đủ (mọi endpoint, tham số, ví dụ curl/PowerShel
 
 ## Lịch sử phiên bản (Changelog)
 
+### `v0.1.12`
+- **Tự động vượt Cloudflare Captcha (Turnstile) & công tắc bật/tắt trong Cài đặt chung**: tự động phát hiện ô xác minh Cloudflare Turnstile trên các tab đang mở và thao tác click tự nhiên qua isolated world (tự dừng ngay khi vượt qua, hoàn toàn không can thiệp trang thường); bật/tắt linh hoạt ngay trong mục **Cài Đặt**.
+- **Khắc phục triệt để lỗi mất/reset cài đặt trên macOS sau khi tắt mở lại ứng dụng**: đồng bộ toàn bộ cấu hình hệ thống, ngôn ngữ, cột hiển thị, độ rộng bảng và tùy chọn trình dựng quy trình vào cơ sở dữ liệu nội bộ, tự động lưu tức thì khi thay đổi và ghi đồng bộ SQLite sạch trước khi thoát.
+- **Liên kết 2 chiều Kho Proxy ↔ Trình duyệt**: chọn trực tiếp proxy từ Kho Proxy ngay trong màn hình **Tạo Hồ Sơ**, **Sửa Hồ Sơ**, **Gán Proxy hàng loạt** và nút đổi nhanh từng dòng trên danh sách trình duyệt; đồng thời cho phép **Gán Proxy vào trình duyệt** trực tiếp từ Kho Proxy (hiển thị số hồ sơ đang dùng, lọc hồ sơ chưa có proxy và tự phân bổ lần lượt).
+- **Sửa lỗi sao chép Proxy trong Kho Proxy**: hỗ trợ bôi đen văn bản trực tiếp, click 1 chạm sao chép từng proxy, và nút **Sao chép đã chọn / Sao chép tất cả** ổn định trên cả Windows và macOS.
+
 ### `v0.1.11`
 - **Cập nhật nhân RustChromium 159 (`build=202612280910`, Windows x64 & ARM64) — Khắc phục triệt để lỗi tự từ chối Captcha thủ công trên Facebook & Outlook**: chuẩn hóa kích thước cửa sổ (`window.outerWidth` / `outerHeight` / `screenX` / `screenY`) bên trong các khung Captcha chéo tên miền (Arkose FunCaptcha, hCaptcha, Turnstile) khớp hoàn toàn với Chrome 159 gốc; ứng dụng tự động cập nhật nhân nền khi đóng trình duyệt.
 - **Đồng bộ chính xác tọa độ chuột & cảm ứng trên chế độ chia lưới cửa sổ (Grid)**: đồng bộ tọa độ `PointerEvent` / `MouseEvent` / `Touch` và tự động kẹp vị trí cửa sổ Grid nằm gọn trong màn hình cấu hình của hồ sơ, giúp thao tác giải Captcha thủ công trên nhiều cửa sổ song song không bị hệ thống chống bot đánh dấu lệch tọa độ.
